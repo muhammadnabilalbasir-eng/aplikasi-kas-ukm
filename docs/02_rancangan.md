@@ -140,10 +140,12 @@ dengan `pop` setelah simpan/ubah/hapus berhasil.
 
 ## 5. Rancangan data
 
-Tidak ada backend. Data adalah model Dart yang diserialisasi ke JSON dan
-disimpan dengan `SharedPreferences` (kunci `transaksi_kas_v1`,
-`kategori_v1`). Alasan: offline, tanpa biaya, dan cukup untuk satu
-perangkat bendahara.
+Tidak ada backend. Data disimpan di **database SQLite lokal** (paket
+`sqflite`, file `kas_cinema_sutha.db`) dengan dua tabel sesuai ERD di bawah:
+`kategori` dan `transaksi` (dengan *foreign key* `kategoriId`). Seluruh
+akses database melewati satu kelas `DatabaseService`. Alasan: offline,
+tanpa biaya, terstruktur (bisa di-query), dan cukup untuk satu perangkat
+bendahara.
 
 ```mermaid
 erDiagram
@@ -195,7 +197,8 @@ State management: **`Provider` (`ChangeNotifier`)** — satu `KasProvider`
 memegang daftar transaksi/kategori, status *loading/error*, kata kunci
 pencarian, dan filter; UI membaca lewat `Consumer`/`context.watch` dan
 memanggil metode provider untuk mengubah data (tambah/ubah/hapus/muat).
-Setiap perubahan data langsung disimpan ke `SharedPreferences`.
+Setiap perubahan data ditulis ke SQLite lewat `DatabaseService`
+(pola: tulis ke database dulu — berhasil, baru daftar di memori diubah).
 
 ```
 lib/
@@ -208,6 +211,8 @@ lib/
 │   └── kategori.dart        # model + kategori bawaan UKM cinema
 ├── providers/
 │   └── kas_provider.dart    # state, hitung saldo, muat/simpan lokal
+├── services/
+│   └── database_service.dart# SQLite: buat tabel + CRUD transaksi/kategori
 ├── screens/
 │   ├── home_shell.dart      # NavigationBar 4 tab + FAB tambah
 │   ├── beranda_screen.dart  # dashboard saldo & transaksi terbaru

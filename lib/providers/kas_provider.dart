@@ -1,21 +1,16 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/kategori.dart';
 import '../models/transaksi_kas.dart';
+import '../services/database_service.dart';
 
 /// State pusat aplikasi kas.
 ///
 /// Semua layar membaca data dari sini (lewat `Consumer`/`context.watch`)
-/// dan menulis data lewat metode di kelas ini. Setiap perubahan langsung
-/// disimpan ke `SharedPreferences` sebagai JSON agar tetap ada setelah
+/// dan menulis data lewat metode di kelas ini. Setiap perubahan ditulis
+/// ke database SQLite lokal (`DatabaseService`) agar tetap ada setelah
 /// aplikasi ditutup (penyimpanan lokal, tanpa backend).
 class KasProvider extends ChangeNotifier {
-  static const String _kunciTransaksi = 'transaksi_kas_v1';
-  static const String _kunciKategori = 'kategori_v1';
-
   List<TransaksiKas> _transaksi = [];
   List<Kategori> _kategori = List.of(Kategori.bawaan);
 
@@ -76,32 +71,27 @@ class KasProvider extends ChangeNotifier {
     return '(Kategori terhapus)';
   }
 
-  // ---- Muat & simpan ----
+  // ---- Muat dari SQLite ----
 
-  /// Membaca data tersimpan. Dipanggil sekali saat aplikasi dibuka.
+  /// Membaca data dari database. Dipanggil sekali saat aplikasi dibuka.
+  ///
+  /// Bila tabel kategori masih kosong (pertama kali install), kategori
+  /// bawaan UKM cinema dimasukkan sebagai data awal (seed).
   Future<void> muatData() async {
     isLoading = true;
     errorMessage = null;
     notifyListeners();
     try {
-      final prefs = await SharedPreferences.getInstance();
-
-      final teksKategori = prefs.getString(_kunciKategori);
-      if (teksKategori != null) {
-        final daftar = (jsonDecode(teksKategori) as List)
-            .map((e) => Kategori.fromJson(e as Map<String, dynamic>))
-            .toList();
-        if (daftar.isNotEmpty) _kategori = daftar;
+      final kategoriDb = await DatabaseService.ambilSemuaKategori();
+      if (kategoriDb.isEmpty) {
+        for (final k in Kategori.bawaan) {
+          await DatabaseService.tambahKategori(k);
+        }
+        _kategori = List.of(Kategori.bawaan);
       } else {
-        await _simpanKategori(prefs, _kategori);
+        _kategori = kategoriDb;
       }
-
-      final teksTransaksi = prefs.getString(_kunciTransaksi);
-      if (teksTransaksi != null) {
-        _transaksi = (jsonDecode(teksTransaksi) as List)
-            .map((e) => TransaksiKas.fromJson(e as Map<String, dynamic>))
-            .toList();
-      }
+      _transaksi = await DatabaseService.ambilSemuaTransaksi();
     } catch (_) {
       errorMessage = 'Gagal memuat data kas. Coba lagi ya.';
     } finally {
@@ -110,35 +100,18 @@ class KasProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> _simpan() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _kunciTransaksi,
-      jsonEncode(_transaksi.map((t) => t.toJson()).toList()),
-    );
-    notifyListeners();
-  }
-
-  Future<void> _simpanKategori(
-    SharedPreferences prefs,
-    List<Kategori> daftar,
-  ) async {
-    await prefs.setString(
-      _kunciKategori,
-      jsonEncode(daftar.map((k) => k.toJson()).toList()),
-    );
-  }
-
   // ---- Perubahan data (dipakai form Day 2; logika disiapkan Day 1) ----
+  // Pola: tulis ke SQLite dulu, berhasil baru daftar di memori diubah.
+  // Bila database gagal, daftar di memori tidak berubah dan UI diberi tahu.
 
   /// Menambah transaksi baru. Mengembalikan false bila gagal menyimpan.
   Future<bool> tambahTransaksi(TransaksiKas transaksiBaru) async {
-    _transaksi.add(transaksiBaru);
     try {
-      await _simpan();
+      await DatabaseService.tambahTransaksi(transaksiBaru);
+      _transaksi.add(transaksiBaru);
+      notifyListeners();
       return true;
     } catch (_) {
-      _transaksi.remove(transaksiBaru);
       errorMessage = 'Gagal menyimpan transaksi.';
       notifyListeners();
       return false;
@@ -149,13 +122,13 @@ class KasProvider extends ChangeNotifier {
   Future<bool> perbaruiTransaksi(TransaksiKas perubahan) async {
     final indeks = _transaksi.indexWhere((t) => t.id == perubahan.id);
     if (indeks < 0) return false;
-    final lama = _transaksi[indeks];
-    _transaksi[indeks] = perubahan;
     try {
-      await _simpan();
+      final terpengaruh = await DatabaseService.perbaruiTransaksi(perubahan);
+      if (terpengaruh == 0) return false;
+      _transaksi[indeks] = perubahan;
+      notifyListeners();
       return true;
     } catch (_) {
-      _transaksi[indeks] = lama;
       errorMessage = 'Gagal menyimpan perubahan.';
       notifyListeners();
       return false;
@@ -166,12 +139,13 @@ class KasProvider extends ChangeNotifier {
   Future<bool> hapusTransaksi(String id) async {
     final indeks = _transaksi.indexWhere((t) => t.id == id);
     if (indeks < 0) return false;
-    final terhapus = _transaksi.removeAt(indeks);
     try {
-      await _simpan();
+      final terpengaruh = await DatabaseService.hapusTransaksi(id);
+      if (terpengaruh == 0) return false;
+      _transaksi.removeAt(indeks);
+      notifyListeners();
       return true;
     } catch (_) {
-      _transaksi.insert(indeks, terhapus);
       errorMessage = 'Gagal menghapus transaksi.';
       notifyListeners();
       return false;

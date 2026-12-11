@@ -16,7 +16,7 @@ dan melihat ringkasan kas langsung dari HP Android.
 - [x] Struktur folder proyek yang rapi
 - [x] Tema warna teal–cyan mengikuti logo Cinema UINSutha
 - [x] Model data `TransaksiKas` dan `Kategori`
-- [x] `KasProvider` dengan penyimpanan lokal (`SharedPreferences`)
+- [x] `KasProvider` dengan penyimpanan lokal SQLite (`sqflite`)
 - [x] Navigasi 4 tab: Beranda, Transaksi, Laporan, Kategori
 - [x] Dashboard saldo kas, total pemasukan, dan total pengeluaran
 - [x] Daftar kategori pemasukan dan pengeluaran khas UKM cinema
@@ -40,7 +40,7 @@ dan melihat ringkasan kas langsung dari HP Android.
 | Dart | 3.14.3 |
 | UI library | `material_ui` |
 | State management | `provider` ^6.1.6 (`ChangeNotifier`) |
-| Penyimpanan lokal | `shared_preferences` ^2.5.6 (JSON) |
+| Penyimpanan lokal | `sqflite` ^2.4.6 (SQLite) + `path` ^1.9.1 |
 | Format Rupiah/tanggal | `intl` ^0.20.3 |
 | Lint | `flutter_lints` ^6.0.0 |
 
@@ -63,6 +63,7 @@ lib/
 ├── app/         # tema teal-cyan + MaterialApp
 ├── models/      # TransaksiKas, Kategori
 ├── providers/   # KasProvider (state + simpan lokal)
+├── services/    # DatabaseService (SQLite)
 ├── screens/     # Beranda, Transaksi, Form, Laporan, Kategori
 └── utils/       # format Rupiah & tanggal
 ```

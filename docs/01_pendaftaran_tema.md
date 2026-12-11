@@ -47,7 +47,7 @@ offline di HP Android**, dengan ringkasan saldo yang langsung terlihat.
 ## Batasan ruang lingkup (sengaja, agar selesai dalam 4 hari)
 
 - Tanpa backend/Firebase: data disimpan lokal di perangkat
-  (`SharedPreferences`, format JSON) — cukup untuk satu bendahara, tanpa
+  database SQLite lokal (`sqflite`) — cukup untuk satu bendahara, tanpa
   biaya server, dan bisa berjalan offline.
 - Tanpa login akun: HP bendahara adalah perangkat tepercaya; akun uji tidak
   diperlukan (akan dicatat di laporan bila berubah).
