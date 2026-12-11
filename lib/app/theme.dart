@@ -1,32 +1,43 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Tema "cinema": navy gelap + aksen emas marquee.
+/// Palet warna mengikuti logo Cinema UINSutha (teal → cyan):
+/// `#0499AD` (teal logo), `#07AFC9`, dan `#20C7D7` (cyan terang).
+/// Latar memakai turunan gelap dari teal yang sama agar teks tetap terbaca.
 /// Pemasukan hijau, pengeluaran merah (konsisten di seluruh layar).
 abstract final class AppColors {
-  static const navy = Color(0xFF0F1B2D);
-  static const navyCard = Color(0xFF1A2A42);
-  static const gold = Color(0xFFE8B33D);
+  /// Latar layar: teal sangat gelap (turunan `#0499AD`).
+  static const latar = Color(0xFF062E37);
+
+  /// Latar kartu di atas [latar].
+  static const kartu = Color(0xFF0A4250);
+
+  /// Teal utama logo Cinema UINSutha.
+  static const utama = Color(0xFF0499AD);
+
+  /// Cyan terang logo Cinema UINSutha (aksi utama: tombol, FAB, gradasi).
+  static const aksen = Color(0xFF20C7D7);
+
   static const masuk = Color(0xFF2FBF71);
   static const keluar = Color(0xFFE5534B);
-  static const textSecondary = Color(0xFFB8C4D6);
+  static const textSecondary = Color(0xFFA9D6DE);
 }
 
 ThemeData temaKasCinema() {
   final skema = ColorScheme.dark(
-    primary: AppColors.gold,
-    onPrimary: AppColors.navy,
-    secondary: AppColors.gold,
-    surface: AppColors.navyCard,
+    primary: AppColors.aksen,
+    onPrimary: AppColors.latar,
+    secondary: AppColors.utama,
+    surface: AppColors.kartu,
     onSurface: Colors.white,
     error: AppColors.keluar,
   );
 
   return ThemeData(
     colorScheme: skema,
-    scaffoldBackgroundColor: AppColors.navy,
+    scaffoldBackgroundColor: AppColors.latar,
     useMaterial3: true,
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.navy,
+      backgroundColor: AppColors.latar,
       foregroundColor: Colors.white,
       elevation: 0,
       titleTextStyle: TextStyle(
@@ -36,15 +47,15 @@ ThemeData temaKasCinema() {
       ),
     ),
     cardTheme: const CardThemeData(
-      color: AppColors.navyCard,
+      color: AppColors.kartu,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(16)),
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.navyCard,
-      indicatorColor: AppColors.gold.withValues(alpha: 0.25),
+      backgroundColor: AppColors.kartu,
+      indicatorColor: AppColors.aksen.withValues(alpha: 0.25),
       labelTextStyle: WidgetStateProperty.all(
         const TextStyle(color: Colors.white, fontSize: 12),
       ),
@@ -53,19 +64,19 @@ ThemeData temaKasCinema() {
       ),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: AppColors.gold,
-      foregroundColor: AppColors.navy,
+      backgroundColor: AppColors.aksen,
+      foregroundColor: AppColors.latar,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.gold,
-        foregroundColor: AppColors.navy,
+        backgroundColor: AppColors.aksen,
+        foregroundColor: AppColors.latar,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.navyCard,
+      fillColor: AppColors.kartu,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide.none,

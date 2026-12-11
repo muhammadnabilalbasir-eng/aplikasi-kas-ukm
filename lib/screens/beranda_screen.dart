@@ -110,7 +110,7 @@ class _KartuSaldo extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: const LinearGradient(
-          colors: [Color(0xFFC9922A), AppColors.gold],
+          colors: [AppColors.utama, AppColors.aksen],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -120,12 +120,12 @@ class _KartuSaldo extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Icon(Icons.movie, color: AppColors.navy),
+              Icon(Icons.movie, color: AppColors.latar),
               SizedBox(width: 8),
               Text(
                 'SALDO KAS UKM CINEMA SUTHA',
                 style: TextStyle(
-                  color: AppColors.navy,
+                  color: AppColors.latar,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.5,
                 ),
@@ -136,7 +136,7 @@ class _KartuSaldo extends StatelessWidget {
           Text(
             formatRupiah(kas.saldo),
             style: const TextStyle(
-              color: AppColors.navy,
+              color: AppColors.latar,
               fontSize: 32,
               fontWeight: FontWeight.bold,
             ),

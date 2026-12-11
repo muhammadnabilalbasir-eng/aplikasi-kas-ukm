@@ -202,7 +202,7 @@ lib/
 ├── main.dart                # titik masuk: siapkan Provider, jalankan app
 ├── app/
 │   ├── app.dart             # MaterialApp + tema + HomeShell
-│   └── theme.dart           # tema cinema (navy, emas, merah)
+│   └── theme.dart           # tema teal-cyan logo Cinema UINSutha
 ├── models/
 │   ├── transaksi_kas.dart   # model + enum TipeTransaksi + toJson/fromJson
 │   └── kategori.dart        # model + kategori bawaan UKM cinema
@@ -221,9 +221,11 @@ lib/
 
 ## 7. Desain visual
 
-Identitas "cinema": latar navy gelap, aksen emas seperti lampu marquee,
-merah untuk pengeluaran, hijau untuk pemasukan. Anggap seperti poster film:
-kontras tinggi, satu aksen dominan (emas), radius kartu konsisten (16), dan
+Identitas mengikuti logo Cinema UINSutha: teal `#0499AD` dan cyan terang
+`#20C7D7` (dengan `#07AFC9` sebagai warna tengah), di atas turunan teal
+gelap (`#062E37`, kartu `#0A4250`) agar tetap terbaca seperti suasana ruang
+pemutaran film. Merah untuk pengeluaran, hijau untuk pemasukan. Kontras
+tinggi, satu aksen dominan (cyan), radius kartu konsisten (16), dan
 ikon bawah memakai ikon Material (beranda, kuitansi, bar-chart, kategori).
 Keadaan *loading* = indikator lingkaran; *empty* = kartu pesan + tombol
 tambah; *error* = spanduk pesan + tombol coba lagi.
