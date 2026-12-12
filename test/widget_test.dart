@@ -1,11 +1,11 @@
+import 'dart:ui' show Size;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kas_ukm/app/app.dart';
 import 'package:kas_ukm/providers/kas_provider.dart';
 import 'package:kas_ukm/services/database_service.dart';
 import 'package:provider/provider.dart';
 
-// Smoke test Day 1: aplikasi terbuka ke Beranda dengan saldo Rp 0
-// dan keadaan kosong (belum ada transaksi), tanpa error.
 // Penyimpanan memakai SQLite; di lingkungan test database dijalankan
 // lewat FFI (sqflite_common_ffi) sebelum aplikasi dipompa.
 void main() {
@@ -13,7 +13,7 @@ void main() {
     DatabaseService.siapkanFactoryDesktop();
   });
 
-  testWidgets('Beranda tampil dengan saldo dan keadaan kosong', (tester) async {
+  Future<void> pompaAplikasi(WidgetTester tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => KasProvider()..muatData(),
@@ -21,9 +21,38 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('Beranda tampil dengan saldo dan keadaan kosong', (tester) async {
+    await pompaAplikasi(tester);
 
     expect(find.text('KasCinema Sutha'), findsWidgets);
     expect(find.text('SALDO KAS UKM CINEMA SUTHA'), findsOneWidget);
     expect(find.text('Belum ada transaksi'), findsWidgets);
+  });
+
+  testWidgets('Form menolak simpan bila field wajib kosong', (tester) async {
+    // Layar uji dibuat tinggi agar seluruh form (termasuk tombol Simpan
+    // di bawah) ter-build oleh ListView.
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pompaAplikasi(tester);
+
+    await tester.ensureVisible(find.text('Tambah Transaksi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tambah Transaksi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Judul*'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Simpan Transaksi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Simpan Transaksi'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Judul wajib diisi'), findsOneWidget);
+    expect(find.text('Nominal wajib diisi'), findsOneWidget);
   });
 }
