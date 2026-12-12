@@ -5,6 +5,7 @@ import '../app/theme.dart';
 import '../models/transaksi_kas.dart';
 import '../providers/kas_provider.dart';
 import '../utils/format.dart';
+import 'detail_transaksi_screen.dart';
 import 'form_transaksi_screen.dart';
 
 /// Tab Beranda: saldo, ringkasan masuk/keluar, dan transaksi terbaru.
@@ -231,7 +232,7 @@ class _KeadaanKosong extends StatelessWidget {
   }
 }
 
-/// Satu baris transaksi (dipakai juga di tab Transaksi — Day 2).
+/// Satu baris transaksi; diketuk untuk membuka detail (ubah/hapus).
 class BarisTransaksi extends StatelessWidget {
   const BarisTransaksi({super.key, required this.transaksi, required this.kas});
 
@@ -244,6 +245,11 @@ class BarisTransaksi extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => DetailTransaksiScreen(transaksi: transaksi),
+          ),
+        ),
         leading: CircleAvatar(
           backgroundColor: (masuk ? AppColors.masuk : AppColors.keluar)
               .withValues(alpha: 0.15),

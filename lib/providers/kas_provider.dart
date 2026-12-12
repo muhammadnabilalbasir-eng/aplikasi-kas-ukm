@@ -152,6 +152,20 @@ class KasProvider extends ChangeNotifier {
     }
   }
 
+  /// Menambah kategori baru ke SQLite dan ke daftar di memori.
+  Future<bool> tambahKategoriBaru(Kategori kategoriBaru) async {
+    try {
+      await DatabaseService.tambahKategori(kategoriBaru);
+      _kategori.add(kategoriBaru);
+      notifyListeners();
+      return true;
+    } catch (_) {
+      errorMessage = 'Gagal menyimpan kategori.';
+      notifyListeners();
+      return false;
+    }
+  }
+
   void setKataKunci(String nilai) {
     kataKunci = nilai;
     notifyListeners();
