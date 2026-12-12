@@ -18,6 +18,9 @@ dan melihat ringkasan kas langsung dari HP Android.
 - [x] Model data `TransaksiKas` dan `Kategori`
 - [x] `KasProvider` dengan penyimpanan lokal SQLite (`sqflite`)
 - [x] Navigasi 4 tab: Beranda, Transaksi, Laporan, Kategori
+- [x] Form tambah transaksi dengan validasi (judul, nominal > 0, kategori, tanggal, metode)
+- [x] Detail transaksi dengan ubah dan hapus (hapus meminta konfirmasi)
+- [x] Tambah kategori baru dari tab Kategori
 - [x] Dashboard saldo kas, total pemasukan, dan total pengeluaran
 - [x] Daftar kategori pemasukan dan pengeluaran khas UKM cinema
 - [x] Keadaan *loading*, *empty*, dan *error* yang tertangani
@@ -30,6 +33,8 @@ dan melihat ringkasan kas langsung dari HP Android.
 - Dashboard saldo kas yang dihitung otomatis dari data transaksi.
 - Ringkasan pemasukan dan pengeluaran per total.
 - Daftar transaksi terbaru dan daftar kategori dari penyimpanan lokal.
+- Tambah, ubah, dan hapus transaksi lewat form tervalidasi dan layar detail.
+- Tambah kategori baru (masuk/keluar) dari tab Kategori.
 - Tab Laporan menampilkan ringkasan total kas.
 
 ## Teknologi

@@ -2,12 +2,97 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../app/theme.dart';
+import '../models/kategori.dart';
 import '../models/transaksi_kas.dart';
 import '../providers/kas_provider.dart';
 
-/// Tab Kategori: daftar kategori pemasukan & pengeluaran dari provider.
+/// Tab Kategori: daftar kategori pemasukan & pengeluaran dari provider,
+/// plus dialog tambah kategori baru (tersimpan di SQLite).
 class KategoriScreen extends StatelessWidget {
   const KategoriScreen({super.key});
+
+  Future<void> _tambahKategori(BuildContext context) async {
+    final kas = context.read<KasProvider>();
+    final namaCtrl = TextEditingController();
+    var tipe = TipeTransaksi.masuk;
+
+    final tersimpan = await showDialog<bool>(
+      context: context,
+      builder: (konteksDialog) => StatefulBuilder(
+        builder: (konteksDialog, setDialogState) => AlertDialog(
+          title: const Text('Tambah Kategori'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: namaCtrl,
+                autofocus: true,
+                decoration: const InputDecoration(
+                  labelText: 'Nama kategori*',
+                  hintText: 'Contoh: Dana Lomba',
+                ),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<TipeTransaksi>(
+                initialValue: tipe,
+                decoration: const InputDecoration(labelText: 'Tipe*'),
+                items: const [
+                  DropdownMenuItem(
+                    value: TipeTransaksi.masuk,
+                    child: Text('Masuk'),
+                  ),
+                  DropdownMenuItem(
+                    value: TipeTransaksi.keluar,
+                    child: Text('Keluar'),
+                  ),
+                ],
+                onChanged: (nilai) {
+                  if (nilai != null) setDialogState(() => tipe = nilai);
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(konteksDialog).pop(false),
+              child: const Text('Batal'),
+            ),
+            FilledButton(
+              onPressed: () async {
+                final nama = namaCtrl.text.trim();
+                if (nama.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Nama kategori wajib diisi.')),
+                  );
+                  return;
+                }
+                final sukses = await kas.tambahKategoriBaru(
+                  Kategori(
+                    id: KasProvider.buatIdBaru(),
+                    nama: nama,
+                    tipe: tipe,
+                  ),
+                );
+                if (konteksDialog.mounted) {
+                  Navigator.of(konteksDialog).pop(sukses);
+                }
+              },
+              child: const Text('Simpan'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    namaCtrl.dispose();
+    if (tersimpan == false && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(kas.errorMessage ?? 'Gagal menyimpan kategori.'),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +126,17 @@ class KategoriScreen extends StatelessWidget {
                 warna: AppColors.keluar,
               ),
             ),
-        const SizedBox(height: 16),
-        const Text(
-          'Tambah/ubah kategori menyusul pada Day 2-3 bersama form transaksi.',
-          style: TextStyle(color: AppColors.textSecondary),
+        const SizedBox(height: 20),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: () => _tambahKategori(context),
+            icon: const Icon(Icons.add),
+            label: const Text('Tambah Kategori'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+            ),
+          ),
         ),
       ],
     );
