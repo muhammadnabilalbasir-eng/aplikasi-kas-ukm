@@ -30,22 +30,6 @@ class BerandaScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
         ],
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Center(
-            child: Image.asset(
-              'assets/logo.png',
-              height: 54,
-              fit: BoxFit.contain,
-              semanticLabel: 'Logo Cinema UINSutha',
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
         _KartuSaldo(kas: kas),
         const SizedBox(height: 12),
         Row(

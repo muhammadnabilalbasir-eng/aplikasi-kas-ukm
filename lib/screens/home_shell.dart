@@ -43,7 +43,29 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_judulTab[_tabAktif])),
+      appBar: AppBar(
+        title: Text(_judulTab[_tabAktif]),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Image.asset(
+                  'assets/logo.png',
+                  height: 28,
+                  fit: BoxFit.contain,
+                  semanticLabel: 'Logo Cinema UINSutha',
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: IndexedStack(index: _tabAktif, children: _halaman),
       floatingActionButton: _tabAktif < 2
           ? FloatingActionButton.extended(
