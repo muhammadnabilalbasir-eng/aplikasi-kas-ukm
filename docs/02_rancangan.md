@@ -12,7 +12,7 @@ dikonstruksi pada Day 2 (Kemajuan 50%).
 | Ketua UKM | Pantau saldo & rekap pengeluaran dari HP bendahara saat rapat |
 | Anggota | Melihat ringkasan kas secara transparan bila diminta |
 
-Kebutuhan inti (wajib tampil, sesuai materi semester): navigasi antarlayar,
+Kebutuhan inti : navigasi antarlayar,
 form tervalidasi, pengelolaan state, penyimpanan data persisten, daftar/list,
 pencarian/filter, dan tampilan keadaan *loading/empty/error*.
 
