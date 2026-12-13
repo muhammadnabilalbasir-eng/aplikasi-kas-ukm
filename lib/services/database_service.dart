@@ -1,29 +1,41 @@
+// SQLite native untuk Android/iOS dan FFI untuk desktop.
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
-// Import sqflite dipertahankan: di Android factory database-native
-// berasal dari paket ini, sedangkan sqflite_common_ffi hanya dipakai
-// untuk desktop/test (lihat siapkanFactoryDesktop).
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
+
+// Import sqflite dipertahankan: di Android/iOS factory database-native
+// dipasang oleh paket ini (registrant plugin), sedangkan FFI/Web di atas
+// hanya dipakai di desktop, test, dan browser.
 // ignore: unnecessary_import
 import 'package:sqflite/sqflite.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../models/kategori.dart';
 import '../models/transaksi_kas.dart';
 
-/// Penyimpanan lokal aplikasi kas dengan SQLite (paket `sqflite`).
+/// Penyimpanan lokal aplikasi kas dengan SQLite.
 ///
-/// Database: `kas_cinema_sutha.db`, versi 1, dengan dua tabel:
-/// `kategori` dan `transaksi`. Semua operasi CRUD transaksi dan kategori
-/// melewati kelas ini; `KasProvider` tidak mengakses database secara
-/// langsung.
+/// Database: kas_cinema_sutha.db
+/// Versi: 1
+/// Tabel: kategori dan transaksi.
 class DatabaseService {
   DatabaseService._();
 
-  /// Di Android/iOS, `sqflite` memakai plugin native bawaan.
-  /// Di desktop (Linux/Windows/macOS) dan saat `flutter test`, plugin
-  /// native tidak tersedia sehingga database dijalankan lewat FFI
-  /// (`sqflite_common_ffi`). Panggil sekali sebelum `runApp`/test.
-  static void siapkanFactoryDesktop() {
+  /// Menyiapkan factory database sesuai platform — WAJIB dipanggil sekali
+  /// sebelum database dibuka (dari `main` dan dari test). Tanpa ini,
+  /// `openDatabase` gagal: "Bad state: databaseFactory not initialized".
+  ///
+  /// - Android/iOS : factory native dipasang plugin `sqflite`.
+  /// - Desktop (Linux/Windows/macOS) & test : lewat FFI
+  ///   (`sqflite_common_ffi`), karena plugin native tidak tersedia.
+  /// - Web (Chrome) : lewat `sqflite_common_ffi_web` (SQLite WASM di
+  ///   worker, data di IndexedDB), butuh file `web/sqlite3.wasm` dan
+  ///   `web/sqflite_sw.js`.
+  static void siapkanDatabase() {
+    if (kIsWeb) {
+      databaseFactory = databaseFactoryFfiWeb;
+      return;
+    }
     final platform = defaultTargetPlatform;
     if (platform == TargetPlatform.linux ||
         platform == TargetPlatform.windows ||
@@ -33,11 +45,17 @@ class DatabaseService {
     }
   }
 
+  /// Nama lama, dipertahankan sebagai alias.
+  static void siapkanFactoryDesktop() => siapkanDatabase();
+
   static Database? _database;
 
+  /// Membuka database lokal.
   static Future<Database> get database async {
     if (_database != null) return _database!;
+
     final jalurDb = p.join(await getDatabasesPath(), 'kas_cinema_sutha.db');
+
     _database = await openDatabase(
       jalurDb,
       version: 1,
@@ -46,9 +64,11 @@ class DatabaseService {
         await db.execute('PRAGMA foreign_keys = ON');
       },
     );
+
     return _database!;
   }
 
+  /// Membuat tabel database.
   static Future<void> _buatTabel(Database db, int version) async {
     await db.execute('''
       CREATE TABLE kategori (
@@ -57,6 +77,7 @@ class DatabaseService {
         tipe TEXT NOT NULL
       )
     ''');
+
     await db.execute('''
       CREATE TABLE transaksi (
         id TEXT PRIMARY KEY,
@@ -73,22 +94,30 @@ class DatabaseService {
     ''');
   }
 
-  // ---- Transaksi ----
+  // =========================
+  // TRANSAKSI
+  // =========================
 
+  /// Mengambil seluruh transaksi.
   static Future<List<TransaksiKas>> ambilSemuaTransaksi() async {
     final db = await database;
+
     final baris = await db.query('transaksi', orderBy: 'tanggal DESC');
+
     return baris.map(_transaksiDariBaris).toList();
   }
 
+  /// Menambahkan transaksi.
   static Future<void> tambahTransaksi(TransaksiKas transaksi) async {
     final db = await database;
+
     await db.insert('transaksi', _barisDariTransaksi(transaksi));
   }
 
-  /// Mengubah satu baris; mengembalikan jumlah baris yang terpengaruh.
+  /// Memperbarui transaksi.
   static Future<int> perbaruiTransaksi(TransaksiKas transaksi) async {
     final db = await database;
+
     return db.update(
       'transaksi',
       _barisDariTransaksi(transaksi),
@@ -97,26 +126,36 @@ class DatabaseService {
     );
   }
 
-  /// Menghapus satu baris; mengembalikan jumlah baris yang terpengaruh.
+  /// Menghapus transaksi.
   static Future<int> hapusTransaksi(String id) async {
     final db = await database;
+
     return db.delete('transaksi', where: 'id = ?', whereArgs: [id]);
   }
 
-  // ---- Kategori ----
+  // =========================
+  // KATEGORI
+  // =========================
 
+  /// Mengambil seluruh kategori.
   static Future<List<Kategori>> ambilSemuaKategori() async {
     final db = await database;
+
     final baris = await db.query('kategori', orderBy: 'nama ASC');
+
     return baris.map(_kategoriDariBaris).toList();
   }
 
+  /// Menambahkan kategori.
   static Future<void> tambahKategori(Kategori kategori) async {
     final db = await database;
+
     await db.insert('kategori', _barisDariKategori(kategori));
   }
 
-  // ---- Pemetaan baris <-> model ----
+  // =========================
+  // PEMETAAN TRANSAKSI
+  // =========================
 
   static Map<String, Object?> _barisDariTransaksi(TransaksiKas t) => {
     'id': t.id,
@@ -143,6 +182,10 @@ class DatabaseService {
       'catatan': baris['catatan'],
     });
   }
+
+  // =========================
+  // PEMETAAN KATEGORI
+  // =========================
 
   static Map<String, Object?> _barisDariKategori(Kategori k) => {
     'id': k.id,

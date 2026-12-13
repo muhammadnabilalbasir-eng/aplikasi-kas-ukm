@@ -92,7 +92,10 @@ class KasProvider extends ChangeNotifier {
         _kategori = kategoriDb;
       }
       _transaksi = await DatabaseService.ambilSemuaTransaksi();
-    } catch (_) {
+    } catch (e, tumpukan) {
+      // Dicetak agar penyebab asli terlihat di console saat debug;
+      // pengguna hanya melihat pesan ramah di banner.
+      debugPrint('Gagal memuat data kas dari SQLite: $e\n$tumpukan');
       errorMessage = 'Gagal memuat data kas. Coba lagi ya.';
     } finally {
       isLoading = false;
