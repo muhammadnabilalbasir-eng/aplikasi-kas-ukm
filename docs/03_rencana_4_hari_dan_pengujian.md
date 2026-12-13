@@ -38,5 +38,3 @@ lingkup ini (lihat `docs/01`).
 - [ ] `flutter analyze` tanpa error
 - [ ] Nama & ikon aplikasi diganti; APK release di GitHub Releases + diuji di HP
 - [ ] ≥ 5 screenshot di folder `screenshots/` ditampilkan di README
-- [ ] Laporan PDF sesuai sistematika (+ catatan pemakaian AI di lampiran)
-- [ ] Video 8–12 menit, wajah tampil, tautan terbuka tanpa izin akses
