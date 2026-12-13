@@ -4,8 +4,6 @@
 
 | Komponen | Isi |
 |---|---|
-| Nama mahasiswa | `[isi nama lengkap]` |
-| NIM | `[isi NIM]` |
 | Judul aplikasi | **CineKas** |
 | Tema | Aplikasi kas (pencatatan keuangan) untuk UKM Cinema UINSutha |
 | Tanggal pendaftaran (Day 1) | 11 Desember 2026 |
