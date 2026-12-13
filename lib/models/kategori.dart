@@ -24,7 +24,7 @@ class Kategori {
     );
   }
 
-  /// Kategori bawaan khas UKM Cinema Sutha.
+  /// Kategori bawaan khas UKM Cinema UINSutha.
   ///
   /// Dipakai sebagai data awal (seed) saat aplikasi pertama kali dibuka;
   /// setelah itu kategori tersimpan di penyimpanan lokal.

@@ -6,13 +6,13 @@
 |---|---|
 | Nama mahasiswa | `[isi nama lengkap]` |
 | NIM | `[isi NIM]` |
-| Judul aplikasi | **KasCinema Sutha** |
-| Tema | Aplikasi kas (pencatatan keuangan) untuk UKM Cinema Sutha |
+| Judul aplikasi | **CineKas** |
+| Tema | Aplikasi kas (pencatatan keuangan) untuk UKM Cinema UINSutha |
 | Tanggal pendaftaran (Day 1) | 11 Desember 2026 |
 
 ## Masalah yang diselesaikan
 
-Kas UKM Cinema Sutha masih dicatat secara manual (buku/catatan dan chat),
+Kas UKM Cinema UINSutha masih dicatat secara manual (buku/catatan dan chat),
 sehingga menimbulkan masalah nyata berikut:
 
 1. **Saldo tidak diketahui pasti.** Bendahara harus menghitung ulang setiap
@@ -26,7 +26,7 @@ sehingga menimbulkan masalah nyata berikut:
 
 ## Solusi
 
-Aplikasi mobile **KasCinema Sutha** membantu bendahara UKM Cinema Sutha
+Aplikasi mobile **CineKas** membantu bendahara UKM Cinema UINSutha
 mencatat, mencari, dan merekap pemasukan/pengeluaran organisasi **secara
 offline di HP Android**, dengan ringkasan saldo yang langsung terlihat.
 

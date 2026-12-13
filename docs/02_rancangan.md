@@ -1,4 +1,4 @@
-# Rancangan Aplikasi KasCinema Sutha — Day 1
+# Rancangan Aplikasi CineKas — Day 1
 
 Dokumen ini adalah luaran **Tahap 2 (Rancangan)**: rancangan fitur, wireframe
 layar, peta navigasi, rancangan data, dan arsitektur kode. CRUD penuh dan form
@@ -57,7 +57,7 @@ dengan `pop` setelah simpan/ubah/hapus berhasil.
 
 ```
 ┌──────────────────────────────┐
-│ KasCinema Sutha              │
+│ CineKas              │
 │ ┌──────────────────────────┐ │
 │ │ SALDO KAS                │ │
 │ │ Rp 1.250.000             │ │
@@ -141,7 +141,7 @@ dengan `pop` setelah simpan/ubah/hapus berhasil.
 ## 5. Rancangan data
 
 Tidak ada backend. Data disimpan di **database SQLite lokal** (paket
-`sqflite`, file `kas_cinema_sutha.db`) dengan dua tabel sesuai ERD di bawah:
+`sqflite`, file `cinekas.db`) dengan dua tabel sesuai ERD di bawah:
 `kategori` dan `transaksi` (dengan *foreign key* `kategoriId`). Seluruh
 akses database melewati satu kelas `DatabaseService`. Alasan: offline,
 tanpa biaya, terstruktur (bisa di-query), dan cukup untuk satu perangkat

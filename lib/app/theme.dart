@@ -1,34 +1,44 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Palet warna mengikuti logo Cinema UINSutha (teal → cyan):
-/// `#0499AD` (teal logo), `#07AFC9`, dan `#20C7D7` (cyan terang).
-/// Latar memakai turunan gelap dari teal yang sama agar teks tetap terbaca.
-/// Pemasukan hijau, pengeluaran merah (konsisten di seluruh layar).
+/// `#0499AD` (teal logo) dan `#20C7D7` (cyan terang), di atas latar
+/// **putih** dengan teks teal gelap agar terbaca jelas. Logo asli
+/// berlatar putih sehingga menyatu langsung dengan AppBar putih
+/// tanpa kotak latar yang terlihat.
+/// Pemasukan hijau gelap, pengeluaran merah (keduanya terbaca di putih).
 abstract final class AppColors {
-  /// Latar layar: teal sangat gelap (turunan `#0499AD`).
-  static const latar = Color(0xFF062E37);
+  /// Latar layar: putih.
+  static const latar = Color(0xFFFFFFFF);
 
-  /// Latar kartu di atas [latar].
-  static const kartu = Color(0xFF0A4250);
+  /// Latar kartu/isian: tint teal sangat terang di atas putih.
+  static const kartu = Color(0xFFF2F8F9);
+
+  /// Garis tepi kartu agar tetap terpisah dari latar putih.
+  static const kartuBatas = Color(0xFFD7E7EC);
 
   /// Teal utama logo Cinema UINSutha.
   static const utama = Color(0xFF0499AD);
 
-  /// Cyan terang logo Cinema UINSutha (aksi utama: tombol, FAB, gradasi).
+  /// Cyan terang logo Cinema UINSutha (indikator & grafik).
   static const aksen = Color(0xFF20C7D7);
 
-  static const masuk = Color(0xFF2FBF71);
-  static const keluar = Color(0xFFE5534B);
-  static const textSecondary = Color(0xFFA9D6DE);
+  /// Teks utama: teal sangat gelap (turunan `#0499AD`).
+  static const teks = Color(0xFF062E37);
+
+  /// Teks sekunder: abu teal yang tetap terbaca di putih.
+  static const textSecondary = Color(0xFF5F7D86);
+
+  static const masuk = Color(0xFF178A50);
+  static const keluar = Color(0xFFD64541);
 }
 
-ThemeData temaKasCinema() {
-  final skema = ColorScheme.dark(
-    primary: AppColors.aksen,
-    onPrimary: AppColors.latar,
-    secondary: AppColors.utama,
+ThemeData temaCineKas() {
+  final skema = ColorScheme.light(
+    primary: AppColors.utama,
+    onPrimary: Colors.white,
+    secondary: AppColors.aksen,
     surface: AppColors.kartu,
-    onSurface: Colors.white,
+    onSurface: AppColors.teks,
     error: AppColors.keluar,
   );
 
@@ -38,39 +48,40 @@ ThemeData temaKasCinema() {
     useMaterial3: true,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.latar,
-      foregroundColor: Colors.white,
+      foregroundColor: AppColors.teks,
       elevation: 0,
       titleTextStyle: TextStyle(
-        color: Colors.white,
+        color: AppColors.teks,
         fontSize: 20,
         fontWeight: FontWeight.bold,
       ),
     ),
     cardTheme: const CardThemeData(
-      color: AppColors.kartu,
+      color: Colors.white,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(16)),
+        side: BorderSide(color: AppColors.kartuBatas),
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.kartu,
-      indicatorColor: AppColors.aksen.withValues(alpha: 0.25),
+      backgroundColor: Colors.white,
+      indicatorColor: AppColors.aksen.withValues(alpha: 0.3),
       labelTextStyle: WidgetStateProperty.all(
-        const TextStyle(color: Colors.white, fontSize: 12),
+        const TextStyle(color: AppColors.teks, fontSize: 12),
       ),
       iconTheme: WidgetStateProperty.all(
-        const IconThemeData(color: Colors.white),
+        const IconThemeData(color: AppColors.teks),
       ),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: AppColors.aksen,
-      foregroundColor: AppColors.latar,
+      backgroundColor: AppColors.utama,
+      foregroundColor: Colors.white,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.aksen,
-        foregroundColor: AppColors.latar,
+        backgroundColor: AppColors.utama,
+        foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),

@@ -147,7 +147,7 @@ class KategoriScreen extends StatelessWidget {
     child: Text(
       teks,
       style: Theme.of(context).textTheme.titleMedium
-          ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+          ?.copyWith(color: AppColors.teks, fontWeight: FontWeight.bold),
     ),
   );
 }
@@ -169,7 +169,7 @@ class _ItemKategori extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
         leading: Icon(ikon, color: warna),
-        title: Text(nama, style: const TextStyle(color: Colors.white)),
+        title: Text(nama, style: const TextStyle(color: AppColors.teks)),
       ),
     );
   }

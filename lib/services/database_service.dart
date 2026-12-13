@@ -15,7 +15,7 @@ import '../models/transaksi_kas.dart';
 
 /// Penyimpanan lokal aplikasi kas dengan SQLite.
 ///
-/// Database: kas_cinema_sutha.db
+/// Database: cinekas.db
 /// Versi: 1
 /// Tabel: kategori dan transaksi.
 class DatabaseService {
@@ -54,7 +54,7 @@ class DatabaseService {
   static Future<Database> get database async {
     if (_database != null) return _database!;
 
-    final jalurDb = p.join(await getDatabasesPath(), 'kas_cinema_sutha.db');
+    final jalurDb = p.join(await getDatabasesPath(), 'cinekas.db');
 
     _database = await openDatabase(
       jalurDb,

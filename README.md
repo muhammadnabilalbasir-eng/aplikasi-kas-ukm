@@ -1,14 +1,14 @@
-# KasCinema Sutha
+# CineKas
 
-Aplikasi kas offline untuk UKM Cinema Sutha — membantu bendahara mencatat
+Aplikasi kas offline untuk UKM Cinema UINSutha — membantu bendahara mencatat
 pemasukan (iuran anggota, penjualan tiket/event, sponsorship) dan pengeluaran
 (produksi film, sewa alat, konsumsi, transportasi, promosi), memantau saldo,
 dan melihat ringkasan kas langsung dari HP Android.
 
 | Komponen | Isi |
 |---|---|
-| Judul aplikasi | KasCinema Sutha |
-| Tema | Aplikasi kas untuk UKM Cinema Sutha |
+| Judul aplikasi | CineKas |
+| Tema | Aplikasi kas untuk UKM Cinema UINSutha |
 
 ## Kemajuan
 
@@ -27,7 +27,7 @@ dan melihat ringkasan kas langsung dari HP Android.
 - [x] Dashboard saldo kas, total pemasukan, dan total pengeluaran
 - [x] Daftar kategori pemasukan dan pengeluaran khas UKM cinema
 - [x] Keadaan *loading*, *empty*, dan *error* yang tertangani
-- [x] Nama aplikasi Android: KasCinema Sutha
+- [x] Nama aplikasi Android: CineKas
 - [x] `flutter analyze` tanpa error
 - [x] `flutter test` lulus
 

@@ -21,7 +21,7 @@ class _HomeShellState extends State<HomeShell> {
   int _tabAktif = 0;
 
   static const List<String> _judulTab = [
-    'KasCinema Sutha',
+    'CineKas',
     'Transaksi',
     'Laporan',
     'Kategori',
@@ -49,18 +49,13 @@ class _HomeShellState extends State<HomeShell> {
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Image.asset(
-                  'assets/logo.png',
-                  height: 28,
-                  fit: BoxFit.contain,
-                  semanticLabel: 'Logo Cinema UINSutha',
-                ),
+              // Tanpa kotak latar: logo asli berlatar putih dan AppBar
+              // kini putih, jadi logo menyatu tanpa tepi yang terlihat.
+              child: Image.asset(
+                'assets/logo.png',
+                height: 30,
+                fit: BoxFit.contain,
+                semanticLabel: 'Logo Cinema UINSutha',
               ),
             ),
           ),

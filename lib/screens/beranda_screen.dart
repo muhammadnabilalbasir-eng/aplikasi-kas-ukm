@@ -57,7 +57,7 @@ class BerandaScreen extends StatelessWidget {
         Text(
           'Transaksi Terbaru',
           style: Theme.of(context).textTheme.titleMedium
-              ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              ?.copyWith(color: AppColors.teks, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         if (kas.transaksi.isEmpty)
@@ -121,12 +121,12 @@ class _KartuSaldo extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Icon(Icons.movie, color: AppColors.latar),
+              Icon(Icons.movie, color: AppColors.teks),
               SizedBox(width: 8),
               Text(
-                'SALDO KAS UKM CINEMA SUTHA',
+                'SALDO KAS',
                 style: TextStyle(
-                  color: AppColors.latar,
+                  color: AppColors.teks,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.5,
                 ),
@@ -137,7 +137,7 @@ class _KartuSaldo extends StatelessWidget {
           Text(
             formatRupiah(kas.saldo),
             style: const TextStyle(
-              color: AppColors.latar,
+              color: AppColors.teks,
               fontSize: 32,
               fontWeight: FontWeight.bold,
             ),
@@ -176,7 +176,7 @@ class _KartuRingkasan extends StatelessWidget {
             Text(
               formatRupiah(nilai),
               style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.teks,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
@@ -209,7 +209,7 @@ class _KeadaanKosong extends StatelessWidget {
             const Text(
               'Belum ada transaksi',
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.teks,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -260,7 +260,7 @@ class BarisTransaksi extends StatelessWidget {
         ),
         title: Text(
           transaksi.judul,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: AppColors.teks),
         ),
         subtitle: Text(
           '${kas.namaKategori(transaksi.kategoriId)} • '

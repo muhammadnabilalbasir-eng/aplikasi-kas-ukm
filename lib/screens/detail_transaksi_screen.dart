@@ -80,7 +80,7 @@ class DetailTransaksiScreen extends StatelessWidget {
       ),
       subtitle: Text(
         nilai,
-        style: const TextStyle(color: Colors.white, fontSize: 16),
+        style: const TextStyle(color: AppColors.teks, fontSize: 16),
       ),
     );
 
@@ -98,7 +98,7 @@ class DetailTransaksiScreen extends StatelessWidget {
                   Text(
                     transaksi.judul,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.teks,
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),

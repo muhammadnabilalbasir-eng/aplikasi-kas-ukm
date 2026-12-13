@@ -16,7 +16,7 @@ extension TipeTransaksiLabel on TipeTransaksi {
       : TipeTransaksi.masuk;
 }
 
-/// Satu catatan pemasukan/pengeluaran kas UKM Cinema Sutha.
+/// Satu catatan pemasukan/pengeluaran kas UKM Cinema UINSutha.
 class TransaksiKas {
   const TransaksiKas({
     required this.id,

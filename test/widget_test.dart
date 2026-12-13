@@ -24,7 +24,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => KasProvider()..muatData(),
-        child: const KasCinemaApp(),
+        child: const CineKasApp(),
       ),
     );
     await tester.pumpAndSettle();
@@ -33,8 +33,8 @@ void main() {
   testWidgets('Beranda tampil dengan saldo dan keadaan kosong', (tester) async {
     await pompaAplikasi(tester);
 
-    expect(find.text('KasCinema Sutha'), findsWidgets);
-    expect(find.text('SALDO KAS UKM CINEMA SUTHA'), findsOneWidget);
+    expect(find.text('CineKas'), findsWidgets);
+    expect(find.text('SALDO KAS'), findsOneWidget);
     expect(find.text('Belum ada transaksi'), findsWidgets);
   });
 

@@ -226,7 +226,7 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
                     const SizedBox(width: 12),
                     Text(
                       formatTanggal(_tanggal),
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: AppColors.teks),
                     ),
                   ],
                 ),

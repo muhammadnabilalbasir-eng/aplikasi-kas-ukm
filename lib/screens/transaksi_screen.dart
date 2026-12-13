@@ -105,7 +105,7 @@ class TransaksiScreen extends StatelessWidget {
         Text(
           'Belum ada transaksi',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.teks, fontWeight: FontWeight.bold),
         ),
         SizedBox(height: 4),
         Text(
@@ -127,7 +127,7 @@ class TransaksiScreen extends StatelessWidget {
         const Text(
           'Tidak ada yang cocok',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.teks, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 4),
         const Text(
@@ -167,9 +167,9 @@ class _ChipFilter extends StatelessWidget {
       label: Text(label),
       selected: aktif,
       onSelected: (_) => onTap(),
-      selectedColor: AppColors.aksen,
+      selectedColor: AppColors.utama,
       labelStyle: TextStyle(
-        color: aktif ? AppColors.latar : Colors.white,
+        color: aktif ? Colors.white : AppColors.teks,
         fontWeight: FontWeight.bold,
       ),
       backgroundColor: AppColors.kartu,

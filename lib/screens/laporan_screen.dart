@@ -57,14 +57,14 @@ class LaporanScreen extends StatelessWidget {
                 const Text(
                   'Ringkasan Kas',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.teks,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   'Saldo saat ini: ${formatRupiah(kas.saldo)}',
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(color: AppColors.teks),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -127,7 +127,7 @@ class _BagianRekap extends StatelessWidget {
             Text(
               judul,
               style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.teks,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -150,7 +150,7 @@ class _BagianRekap extends StatelessWidget {
                           Expanded(
                             child: Text(
                               kas.namaKategori(e.key),
-                              style: const TextStyle(color: Colors.white),
+                              style: const TextStyle(color: AppColors.teks),
                             ),
                           ),
                           Text(
@@ -169,7 +169,7 @@ class _BagianRekap extends StatelessWidget {
                           value: terbesar == 0 ? 0 : e.value / terbesar,
                           minHeight: 10,
                           color: warna,
-                          backgroundColor: AppColors.latar,
+                          backgroundColor: AppColors.kartuBatas,
                         ),
                       ),
                     ],

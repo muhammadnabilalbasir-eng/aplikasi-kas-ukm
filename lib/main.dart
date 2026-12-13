@@ -11,7 +11,7 @@ void main() {
   runApp(
     ChangeNotifierProvider(
       create: (_) => KasProvider()..muatData(),
-      child: const KasCinemaApp(),
+      child: const CineKasApp(),
     ),
   );
 }

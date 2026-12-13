@@ -1,4 +1,4 @@
-# Rencana 4 Hari & Rencana Pengujian — KasCinema Sutha
+# Rencana 4 Hari & Rencana Pengujian — CineKas
 
 Rencana ini memetakan tahapan dokumen penugasan ke empat hari pengerjaan
 (minimal 10 commit tersebar di ≥ 4 hari berbeda).
@@ -27,7 +27,7 @@ Rencana ini memetakan tahapan dokumen penugasan ke empat hari pengerjaan
 
 Perangkat uji (isi Day 4): satu HP Android sungguhan — catat merek, tipe,
 dan versi Android; nama file APK akhir
-`KasCinemaSutha_<NIM>_v1.0.0.apk`. Akun uji: tidak ada login pada ruang
+`CineKas_<NIM>_v1.0.0.apk`. Akun uji: tidak ada login pada ruang
 lingkup ini (lihat `docs/01`).
 
 ## Checklist pengumpulan (dari dokumen penugasan)
