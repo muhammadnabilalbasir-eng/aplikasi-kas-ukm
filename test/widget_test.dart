@@ -14,6 +14,13 @@ void main() {
   });
 
   Future<void> pompaAplikasi(WidgetTester tester) async {
+    // Layar uji dibuat tinggi agar seluruh konten Beranda/form
+    // (termasuk yang di bawah lipatan) ter-build oleh ListView.
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => KasProvider()..muatData(),
@@ -32,13 +39,6 @@ void main() {
   });
 
   testWidgets('Form menolak simpan bila field wajib kosong', (tester) async {
-    // Layar uji dibuat tinggi agar seluruh form (termasuk tombol Simpan
-    // di bawah) ter-build oleh ListView.
-    tester.view.physicalSize = const Size(800, 1800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
     await pompaAplikasi(tester);
 
     await tester.ensureVisible(find.text('Tambah Transaksi'));

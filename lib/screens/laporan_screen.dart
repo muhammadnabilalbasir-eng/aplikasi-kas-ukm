@@ -2,15 +2,31 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../app/theme.dart';
+import '../models/transaksi_kas.dart';
 import '../providers/kas_provider.dart';
 import '../utils/format.dart';
 
-/// Tab Laporan.
+/// Tab Laporan (pengayaan): rekap total per kategori + grafik batang.
 ///
-/// Day 1: ringkasan total dari provider.
-/// Day 3 (pengayaan): rekap per kategori + grafik batang sederhana.
+/// Total per kategori dihitung dari daftar transaksi provider, diurutkan
+/// dari yang terbesar. Panjang batang relatif terhadap kategori terbesar
+/// pada kelompoknya (masuk/keluar dihitung terpisah).
 class LaporanScreen extends StatelessWidget {
   const LaporanScreen({super.key});
+
+  /// Jumlah per kategoriId untuk satu tipe transaksi.
+  Map<String, int> _hitungPerKategori(
+    List<TransaksiKas> transaksi,
+    TipeTransaksi tipe,
+  ) {
+    final hasil = <String, int>{};
+    for (final t in transaksi) {
+      if (t.tipe == tipe) {
+        hasil[t.kategoriId] = (hasil[t.kategoriId] ?? 0) + t.nominalRupiah;
+      }
+    }
+    return hasil;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +35,15 @@ class LaporanScreen extends StatelessWidget {
     if (kas.isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
+
+    final perKategoriMasuk = _hitungPerKategori(
+      kas.transaksi,
+      TipeTransaksi.masuk,
+    );
+    final perKategoriKeluar = _hitungPerKategori(
+      kas.transaksi,
+      TipeTransaksi.keluar,
+    );
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -55,18 +80,105 @@ class LaporanScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 12),
-        const Card(
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: Text(
-              'Rekap per kategori dan grafik batang dibuat pada Day 3 '
-              '(fitur pengayaan).',
-              style: TextStyle(color: AppColors.textSecondary),
-            ),
-          ),
+        const SizedBox(height: 16),
+        _BagianRekap(
+          judul: 'Pemasukan per Kategori',
+          perKategori: perKategoriMasuk,
+          kas: kas,
+          warna: AppColors.masuk,
+        ),
+        const SizedBox(height: 16),
+        _BagianRekap(
+          judul: 'Pengeluaran per Kategori',
+          perKategori: perKategoriKeluar,
+          kas: kas,
+          warna: AppColors.keluar,
         ),
       ],
+    );
+  }
+}
+
+class _BagianRekap extends StatelessWidget {
+  const _BagianRekap({
+    required this.judul,
+    required this.perKategori,
+    required this.kas,
+    required this.warna,
+  });
+
+  final String judul;
+  final Map<String, int> perKategori;
+  final KasProvider kas;
+  final Color warna;
+
+  @override
+  Widget build(BuildContext context) {
+    final terurut = perKategori.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final terbesar = terurut.isEmpty ? 0 : terurut.first.value;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              judul,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (terurut.isEmpty)
+              const Text(
+                'Belum ada data pada kelompok ini.',
+                style: TextStyle(color: AppColors.textSecondary),
+              )
+            else
+              ...terurut.map(
+                (e) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              kas.namaKategori(e.key),
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ),
+                          Text(
+                            formatRupiah(e.value),
+                            style: TextStyle(
+                              color: warna,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: LinearProgressIndicator(
+                          value: terbesar == 0 ? 0 : e.value / terbesar,
+                          minHeight: 10,
+                          color: warna,
+                          backgroundColor: AppColors.latar,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

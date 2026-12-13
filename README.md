@@ -21,6 +21,9 @@ dan melihat ringkasan kas langsung dari HP Android.
 - [x] Form tambah transaksi dengan validasi (judul, nominal > 0, kategori, tanggal, metode)
 - [x] Detail transaksi dengan ubah dan hapus (hapus meminta konfirmasi)
 - [x] Tambah kategori baru dari tab Kategori
+- [x] Pencarian judul dan filter tipe (semua/masuk/keluar) di tab Transaksi
+- [x] Laporan rekap per kategori dengan grafik batang
+- [x] Ikon aplikasi diganti (teal-cyan)
 - [x] Dashboard saldo kas, total pemasukan, dan total pengeluaran
 - [x] Daftar kategori pemasukan dan pengeluaran khas UKM cinema
 - [x] Keadaan *loading*, *empty*, dan *error* yang tertangani
@@ -35,7 +38,8 @@ dan melihat ringkasan kas langsung dari HP Android.
 - Daftar transaksi terbaru dan daftar kategori dari penyimpanan lokal.
 - Tambah, ubah, dan hapus transaksi lewat form tervalidasi dan layar detail.
 - Tambah kategori baru (masuk/keluar) dari tab Kategori.
-- Tab Laporan menampilkan ringkasan total kas.
+- Cari transaksi berdasarkan judul dan saring menurut tipe masuk/keluar.
+- Tab Laporan menampilkan ringkasan total kas serta rekap dan grafik batang per kategori.
 
 ## Teknologi
 
