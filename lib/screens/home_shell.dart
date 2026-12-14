@@ -63,10 +63,10 @@ class _HomeShellState extends State<HomeShell> {
       ),
       body: IndexedStack(index: _tabAktif, children: _halaman),
       floatingActionButton: _tabAktif < 2
-          ? FloatingActionButton.extended(
+          ? FloatingActionButton(
               onPressed: _bukaForm,
-              icon: const Icon(Icons.add),
-              label: const Text('Transaksi'),
+              tooltip: 'Tambah transaksi',
+              child: const Icon(Icons.add),
             )
           : null,
       bottomNavigationBar: NavigationBar(

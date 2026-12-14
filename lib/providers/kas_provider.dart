@@ -114,7 +114,8 @@ class KasProvider extends ChangeNotifier {
       _transaksi.add(transaksiBaru);
       notifyListeners();
       return true;
-    } catch (_) {
+    } catch (e, tumpukan) {
+      debugPrint('Gagal menyimpan transaksi ke SQLite: $e\n$tumpukan');
       errorMessage = 'Gagal menyimpan transaksi.';
       notifyListeners();
       return false;

@@ -134,6 +134,20 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
     }
   }
 
+  /// Label field yang TERPISAH di atas kolomnya (bukan labelText di dalam
+  /// kolom), supaya judul field tidak terlihat menempel pada kolom isian.
+  Widget _labelForm(String teks) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      teks,
+      style: const TextStyle(
+        color: AppColors.teks,
+        fontSize: 14,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final kas = context.watch<KasProvider>();
@@ -148,10 +162,10 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            _labelForm('Judul*'),
             TextFormField(
               controller: _judul,
               decoration: const InputDecoration(
-                labelText: 'Judul*',
                 hintText: 'Contoh: Iuran anggota Desember',
               ),
               textInputAction: TextInputAction.next,
@@ -159,13 +173,11 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
                   ? 'Judul wajib diisi'
                   : null,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
+            _labelForm('Nominal (Rp)*'),
             TextFormField(
               controller: _nominal,
-              decoration: const InputDecoration(
-                labelText: 'Nominal (Rp)*',
-                hintText: '50000',
-              ),
+              decoration: const InputDecoration(hintText: '50000'),
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.next,
               validator: (nilai) {
@@ -179,7 +191,8 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
+            _labelForm('Tipe*'),
             SegmentedButton<TipeTransaksi>(
               segments: const [
                 ButtonSegment(
@@ -196,13 +209,14 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
               selected: {_tipe},
               onSelectionChanged: (pilihan) => _gantiTipe(pilihan.first),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
+            _labelForm('Kategori*'),
             DropdownButtonFormField<String>(
               // Key berubah saat tipe/kategori berubah agar initialValue
               // yang baru benar-benar dipakai widget.
               key: ValueKey('kategori-${_tipe.name}-$_kategoriId'),
               initialValue: _kategoriId,
-              decoration: const InputDecoration(labelText: 'Kategori*'),
+              decoration: const InputDecoration(),
               items: daftarKategori
                   .map(
                     (k) => DropdownMenuItem(value: k.id, child: Text(k.nama)),
@@ -212,11 +226,12 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
               validator: (nilai) =>
                   nilai == null ? 'Kategori wajib dipilih' : null,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
+            _labelForm('Tanggal*'),
             InkWell(
               onTap: _pilihTanggal,
               child: InputDecorator(
-                decoration: const InputDecoration(labelText: 'Tanggal*'),
+                decoration: const InputDecoration(),
                 child: Row(
                   children: [
                     const Icon(
@@ -232,13 +247,12 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
+            _labelForm('Metode Pembayaran*'),
             DropdownButtonFormField<String>(
               key: ValueKey('metode-$_metode'),
               initialValue: _metode,
-              decoration: const InputDecoration(
-                labelText: 'Metode Pembayaran*',
-              ),
+              decoration: const InputDecoration(),
               items: _daftarMetode
                   .map((m) => DropdownMenuItem(value: m, child: Text(m)))
                   .toList(),
@@ -246,23 +260,21 @@ class _FormTransaksiScreenState extends State<FormTransaksiScreen> {
                 if (nilai != null) setState(() => _metode = nilai);
               },
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
+            _labelForm('Dicatat Oleh*'),
             TextFormField(
               controller: _dicatatOleh,
-              decoration: const InputDecoration(
-                labelText: 'Dicatat Oleh*',
-                hintText: 'Nama pencatat',
-              ),
+              decoration: const InputDecoration(hintText: 'Nama pencatat'),
               textInputAction: TextInputAction.next,
               validator: (nilai) => (nilai == null || nilai.trim().isEmpty)
                   ? 'Nama pencatat wajib diisi'
                   : null,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
+            _labelForm('Catatan (opsional)'),
             TextFormField(
               controller: _catatan,
               decoration: const InputDecoration(
-                labelText: 'Catatan (opsional)',
                 hintText: 'Keterangan tambahan',
               ),
               maxLines: 3,
