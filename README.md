@@ -14,7 +14,7 @@ dan melihat ringkasan kas langsung dari HP Android.
 
 - [x] Pendaftaran tema dan rancangan aplikasi
 - [x] Struktur folder proyek yang rapi
-- [x] Tema warna teal–cyan mengikuti logo Cinema UINSutha
+- [x] Tema terang latar putih, warna teal–cyan mengikuti logo Cinema UINSutha
 - [x] Model data `TransaksiKas` dan `Kategori`
 - [x] `KasProvider` dengan penyimpanan lokal SQLite (`sqflite`)
 - [x] Navigasi 4 tab: Beranda, Transaksi, Laporan, Kategori
@@ -29,7 +29,10 @@ dan melihat ringkasan kas langsung dari HP Android.
 - [x] Keadaan *loading*, *empty*, dan *error* yang tertangani
 - [x] Nama aplikasi Android: CineKas
 - [x] `flutter analyze` tanpa error
-- [x] `flutter test` lulus
+- [x] `flutter test` lulus (4 pengujian: beranda, validasi form, tambah transaksi, pencarian & filter)
+- [x] Pengujian black-box selesai (tabel TC-01 s.d. TC-10 di laporan)
+- [x] Screenshot 6 layar utama
+- [x] Laporan PDF Bab 1–6 + lampiran
 
 ## Fitur yang sudah berjalan
 
@@ -40,6 +43,16 @@ dan melihat ringkasan kas langsung dari HP Android.
 - Tambah kategori baru (masuk/keluar) dari tab Kategori.
 - Cari transaksi berdasarkan judul dan saring menurut tipe masuk/keluar.
 - Tab Laporan menampilkan ringkasan total kas serta rekap dan grafik batang per kategori.
+
+## Screenshot
+
+| Beranda | Transaksi | Detail Transaksi |
+|---|---|---|
+| <img src="screenshots/01_beranda.png" width="220"> | <img src="screenshots/02_transaksi.png" width="220"> | <img src="screenshots/03_detail_transaksi.png" width="220"> |
+
+| Form Tambah Transaksi | Laporan | Kategori |
+|---|---|---|
+| <img src="screenshots/04_form_transaksi.png" width="220"> | <img src="screenshots/05_laporan.png" width="220"> | <img src="screenshots/06_kategori.png" width="220"> |
 
 ## Teknologi
 
@@ -63,6 +76,19 @@ flutter run
 flutter analyze
 flutter test
 ```
+
+Build APK release:
+
+```bash
+flutter build apk --release
+# hasil: build/app/outputs/flutter-apk/app-release.apk
+# ganti nama menjadi CineKas_<NIM>_v1.0.0.apk sebelum diunggah ke GitHub Releases
+```
+
+## Unduhan & Video
+
+- APK release (GitHub Releases, tag `v1.0.0`): _(tautan diisi setelah file diunggah)_
+- Video penjelasan: _(tautan diisi setelah video diunggah)_
 
 ## Struktur proyek
 
